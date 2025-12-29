@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Fotos da Família</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      text-align: center;
+      padding: 20px;
+    }
+    #login, #galeria {
+      background: white;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      width: 80%;
+    }
+    img {
+      max-width: 100%;
+      margin-top: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="login">
+  <h2>🔒 Área da Família</h2>
+  <input type="password" id="senha" placeholder="Palavra-chave">
+  <br>
+  <button onclick="entrar()">Entrar</button>
+  <p id="erro" style="color:red;"></p>
+</div>
+
+<div id="galeria" style="display:none;">
+  <h2>📸 Fotos</h2>
+  <input type="file" accept="image/*" onchange="mostrarFoto(event)">
+  <div id="fotos"></div>
+</div>
+
+<script>
+  const PALAVRA_CHAVE = "minhafamilia"; // 👈 TROQUE AQUI
+
+  function entrar() {
+    if (document.getElementById("senha").value === PALAVRA_CHAVE) {
+      login.style.display = "none";
+      galeria.style.display = "block";
+    } else {
+      erro.innerText = "Palavra-chave errada";
+    }
+  }
+
+  function mostrarFoto(event) {
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(event.target.files[0]);
+    fotos.appendChild(img);
+  }
+</script>
+
+</body>
+</html>
